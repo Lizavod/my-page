@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магический шар</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(160deg, #140b1c 0%, #1a0b2e 55%, #2a1050 100%);
+            background-attachment: fixed;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 0 18px rgba(255, 0, 127, 0.7);
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: transparent;
+            z-index: 0;
+            box-shadow:
+                8vw 15vh #fff, 18vw 70vh #fff, 27vw 30vh #fff, 36vw 85vh #fff,
+                45vw 12vh #fff, 54vw 60vh #fff, 63vw 25vh #fff, 72vw 78vh #fff,
+                81vw 40vh #fff, 90vw 68vh #fff, 12vw 48vh #fff, 22vw 8vh #fff,
+                31vw 92vh #fff, 40vw 55vh #fff, 49vw 35vh #fff, 58vw 5vh #fff,
+                67vw 90vh #fff, 76vw 18vh #fff, 85vw 62vh #fff, 94vw 32vh #fff;
+            animation: twinkle 4s ease-in-out infinite alternate;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 1px;
+            height: 1px;
+            border-radius: 50%;
+            background: transparent;
+            z-index: 0;
+            box-shadow:
+                5vw 35vh #ffd6f2, 15vw 88vh #d0a8ff, 24vw 55vh #ffd6f2, 33vw 18vh #d0a8ff,
+                42vw 72vh #ffd6f2, 51vw 45vh #d0a8ff, 60vw 82vh #ffd6f2, 69vw 10vh #d0a8ff,
+                78vw 58vh #ffd6f2, 87vw 25vh #d0a8ff, 96vw 75vh #ffd6f2, 10vw 65vh #d0a8ff,
+                19vw 42vh #ffd6f2, 28vw 78vh #d0a8ff, 37vw 8vh #ffd6f2, 46vw 95vh #d0a8ff,
+                55vw 28vh #ffd6f2, 64vw 50vh #d0a8ff, 73vw 35vh #ffd6f2, 82vw 90vh #d0a8ff;
+            animation: twinkle 3s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes twinkle {
+            from { opacity: 0.25; }
+            to { opacity: 1; }
+        }
+        .magic-wrapper {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 600px;
+            padding: 20px;
+        }
+        .magic-ball {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 22%),
+                radial-gradient(circle at 65% 70%, #ff66b2 0%, #4b0082 65%, #1a0b2e 100%);
+            box-shadow:
+                0 0 40px rgba(255, 0, 127, 0.6),
+                0 0 80px rgba(137, 68, 255, 0.4),
+                inset -20px -20px 60px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            transition: box-shadow 0.5s ease;
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+            100% { transform: translateY(0); }
+        }
+        .magic-ball.thinking {
+            animation: float 4s ease-in-out infinite, thinking-glow 1s infinite alternate;
+        }
+        @keyframes thinking-glow {
+            from { box-shadow: 0 0 30px rgba(255, 0, 127, 0.5), 0 0 60px rgba(137, 68, 255, 0.4); }
+            to { box-shadow: 0 0 60px rgba(255, 0, 127, 0.9), 0 0 120px rgba(137, 68, 255, 1); }
+        }
+        .magic-ball::after {
+            content: "";
+            position: absolute;
+            inset: -50%;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                rgba(255, 255, 255, 0) 0deg,
+                rgba(255, 0, 127, 0.6) 90deg,
+                rgba(123, 44, 191, 0.6) 180deg,
+                rgba(255, 255, 255, 0.15) 270deg,
+                rgba(255, 255, 255, 0) 360deg
+            );
+            filter: blur(18px);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            z-index: 1;
+        }
+        .magic-ball.thinking::after {
+            opacity: 1;
+            animation: swirl 3s linear infinite;
+        }
+        @keyframes swirl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .ball-text {
+            position: relative;
+            z-index: 2;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+            text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.95);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        .ball-text.show {
+            opacity: 1;
+        }
+        .btn-magic {
+            background: linear-gradient(135deg, #ff007f, #4b0082);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        .btn-magic:hover {
+            background: linear-gradient(135deg, #ff66b2, #7b2cbf);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 0 18px rgba(255, 0, 127, 0.9), 0 0 32px rgba(137, 68, 255, 0.7);
+        }
+        .magic-input-wrapper {
+            display: flex;
+            max-width: 450px;
+            border: 2px solid #8a2be2;
+            border-radius: 30px;
+            background-color: rgba(42, 10, 58, 0.5);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .magic-input-wrapper:focus-within {
+            border-color: #ff33cc;
+            box-shadow: 0 0 15px rgba(255, 51, 204, 0.6);
+        }
+        .magic-input {
+            flex-grow: 1;
+            border: none;
+            background: transparent;
+            color: #fff;
+            padding: 10px 20px;
+            outline: none;
+        }
+        .magic-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .magic-button {
+            border: none;
+            background: linear-gradient(45deg, #ff33cc, #8a2be2);
+            color: #fff;
+            padding: 10px 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .magic-button:hover {
+            background: linear-gradient(45deg, #ff66cc, #9d4edd);
+        }
+        #accordionQuestions {
+            --bs-accordion-bg: transparent;
+            --bs-accordion-border-color: transparent;
+        }
+        #accordionQuestions .accordion-item {
+            background: transparent;
+            border: none;
+            margin-bottom: 10px;
+        }
+        #accordionQuestions .accordion-button {
+            background: rgba(123, 44, 191, 0.18);
+            color: #fff;
+            border: 1px solid rgba(255, 0, 127, 0.25);
+            border-radius: 14px !important;
+            font-weight: 600;
+            box-shadow: 0 0 16px rgba(255, 0, 127, 0.12);
+            transition: all 0.3s ease;
+        }
+        #accordionQuestions .accordion-button:not(.collapsed) {
+            background: rgba(255, 0, 127, 0.22);
+            color: #fff;
+            box-shadow: 0 0 22px rgba(255, 0, 127, 0.35);
+        }
+        #accordionQuestions .accordion-button:hover {
+            background: rgba(255, 0, 127, 0.22);
+            box-shadow: 0 0 22px rgba(255, 0, 127, 0.35);
+        }
+        #accordionQuestions .accordion-button:focus {
+            box-shadow: 0 0 22px rgba(255, 0, 127, 0.4);
+        }
+        #accordionQuestions .accordion-button::after {
+            filter: invert(1);
+        }
+        #accordionQuestions .accordion-body {
+            padding: 12px 8px 4px;
+        }
+        #accordionQuestions .accordion-body .btn-magic {
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            margin: 4px;
+        }
+        .magic-card {
+            width: 260px;
+            height: 380px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #2a0a3a, #1a0b2e);
+            border: 2px solid #ff33cc;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 51, 204, 0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .magic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 40px rgba(255, 51, 204, 0.9);
+        }
+        .card-side {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .card-front {
+            padding: 18px 12px;
+            overflow-y: auto;
+        }
+        .card-front p {
+            margin-bottom: 0;
+        }
+        /* Стилизация фона модального окна (чтобы не было белой вспышки) */
+        .modal-backdrop.show {
+            opacity: 0.8;
+            background-color: #0d0415;
+        }
+    </style>
+</head>
+<body>
+    <div class="magic-wrapper">
+        <h1 class="mb-4">Привет, {{ name }}! 🔮</h1>
+
+        <div class="magic-ball" id="magicBall">
+            <div class="ball-text show" id="ballText">Задай вопрос...</div>
+        </div>
+
+        <div class="mb-4">
+            <p class="mb-2">Популярные вопросы:</p>
+            <button type="button" class="btn btn-magic question-btn" data-q="Что меня ждет сегодня?">Что меня ждет сегодня?</button>
+            <button type="button" class="btn btn-magic question-btn" data-q="Стоит ли мне сегодня кодить?">Стоит ли мне сегодня кодить?</button>
+            <button type="button" class="btn btn-magic question-btn" data-q="Сбудутся ли мои мечты?">Сбудутся ли мои мечты?</button>
+        </div>
+
+        <!-- Выпадающие категории для остальных вопросов -->
+        <div class="accordion mx-auto mb-4" id="accordionQuestions" style="max-width: 500px;">
+
+            <!-- Категория 1: Время -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWhen">
+                        ⏳ Вопросы о времени (Когда?)
+                    </button>
+                </h2>
+                <div id="collapseWhen" class="accordion-collapse collapse" data-bs-parent="#accordionQuestions">
+                    <div class="accordion-body text-start">
+                        <button type="button" class="btn btn-magic question-btn" data-q="Когда я найду свою любовь?">Когда я найду свою любовь?</button>
+                        <button type="button" class="btn btn-magic question-btn" data-q="Когда я сдам сессию?">Когда я сдам сессию?</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Категория 2: Советы (Стоит ли?) -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseShould">
+                        🤔 Советы (Стоит ли?)
+                    </button>
+                </h2>
+                <div id="collapseShould" class="accordion-collapse collapse" data-bs-parent="#accordionQuestions">
+                    <div class="accordion-body text-start">
+                        <button type="button" class="btn btn-magic question-btn" data-q="Стоит ли мне начинать новый проект?">Стоит ли мне начинать новый проект?</button>
+                        <button type="button" class="btn btn-magic question-btn" data-q="Стоит ли мне сегодня кодить?">Стоит ли мне сегодня кодить?</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Категория 3: Бытовые -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDaily">
+                        🍕 Бытовые вопросы (Что?)
+                    </button>
+                </h2>
+                <div id="collapseDaily" class="accordion-collapse collapse" data-bs-parent="#accordionQuestions">
+                    <div class="accordion-body text-start">
+                        <button type="button" class="btn btn-magic question-btn" data-q="Что мне поесть на ужин?">Что мне поесть на ужин?</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Категория 4: Будущее -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFuture">
+                        🔮 Вопросы о будущем
+                    </button>
+                </h2>
+                <div id="collapseFuture" class="accordion-collapse collapse" data-bs-parent="#accordionQuestions">
+                    <div class="accordion-body text-start">
+                        <button type="button" class="btn btn-magic question-btn" data-q="Будет ли у меня завтра хороший день?">Будет ли у меня завтра хороший день?</button>
+                        <button type="button" class="btn btn-magic question-btn" data-q="Получится ли у меня этот проект?">Получится ли у меня этот проект?</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Категория 5: Вопросы-загадки (Почему? Как?) -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWhy">
+                        🤯 Вопросы-загадки (Почему? Как?)
+                    </button>
+                </h2>
+                <div id="collapseWhy" class="accordion-collapse collapse" data-bs-parent="#accordionQuestions">
+                    <div class="accordion-body text-start">
+                        <button type="button" class="btn btn-magic question-btn" data-q="Почему мой код не работает?">Почему мой код не работает?</button>
+                        <button type="button" class="btn btn-magic question-btn" data-q="Как стать успешным?">Как стать успешным?</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Категория 6: Субъект (Кто? Кого?) -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWho">
+                        🧑 Вопросы о людях (Кто? Кого?)
+                    </button>
+                </h2>
+                <div id="collapseWho" class="accordion-collapse collapse" data-bs-parent="#accordionQuestions">
+                    <div class="accordion-body text-start">
+                        <button type="button" class="btn btn-magic question-btn" data-q="Кто меня любит?">Кто меня любит?</button>
+                        <button type="button" class="btn btn-magic question-btn" data-q="Кого я встречу завтра?">Кого я встречу завтра?</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="magic-input-wrapper mx-auto mb-3">
+            <input type="text" id="customQuestion" class="magic-input" placeholder="Спроси: Когда? Почему? Как? Что? Кто?">
+            <button class="magic-button" id="askBtn" type="button">Спросить</button>
+        </div>
+
+        <!-- Кнопка вызова карты -->
+        <div class="mt-4 text-center">
+            <button type="button" class="btn btn-magic" data-bs-toggle="modal" data-bs-target="#tarotModal">
+                🔮 Вытянуть карту дня
+            </button>
+        </div>
+
+        <a href="/" class="btn btn-outline-light mt-3 d-block mx-auto" style="width: fit-content;">На главную</a>
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-danger mt-3 d-block mx-auto" style="width: fit-content;">Выйти из аккаунта</a>
+    </div>
+
+    <!-- Модальное окно для карты -->
+    <div class="modal fade" id="tarotModal" tabindex="-1" aria-labelledby="tarotModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: transparent; border: none; box-shadow: none;">
+
+                <!-- Кнопка закрытия (крестик) -->
+                <div class="d-flex justify-content-end mb-2">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть" style="font-size: 1.5rem;"></button>
+                </div>
+
+                <!-- Сама карта -->
+                <div class="d-flex justify-content-center">
+                    <div id="cardContainer" class="magic-card" style="cursor: pointer;">
+                        <!-- Рубашка -->
+                        <div id="cardBack" class="card-side card-back">
+                            <span style="font-size: 3rem;">✨</span><br>Нажми, чтобы открыть
+                        </div>
+                        <!-- Лицо карты -->
+                        <div id="cardFront" class="card-side card-front" style="display: none;">
+                            <span id="cardEmoji" style="font-size: 4rem;"></span>
+                            <h4 id="cardName" class="mt-3 text-white"></h4>
+                            <p id="cardMeaning" class="px-3 text-light" style="font-size: 1rem;"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ball = document.getElementById('magicBall');
+            const ballText = document.getElementById('ballText');
+            const askBtn = document.getElementById('askBtn');
+            const customInput = document.getElementById('customQuestion');
+            const questionBtns = document.querySelectorAll('.question-btn');
+
+            async function askMagic(question) {
+                if (!question) return;
+
+                ball.classList.add('thinking');
+                ballText.classList.remove('show');
+                ballText.textContent = "Шар думает... ✨";
+                void ballText.offsetWidth;
+                ballText.classList.add('show');
+
+                try {
+                    const response = await fetch('/api/magic', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ question: question })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Request failed');
+                    }
+
+                    const data = await response.json();
+
+                    setTimeout(() => {
+                        ball.classList.remove('thinking');
+                        ballText.classList.remove('show');
+                        ballText.textContent = data.answer;
+                        void ballText.offsetWidth;
+                        ballText.classList.add('show');
+                    }, 800);
+
+                } catch (error) {
+                    ball.classList.remove('thinking');
+                    ballText.classList.remove('show');
+                    ballText.textContent = "Ошибка связи с космосом...";
+                    void ballText.offsetWidth;
+                    ballText.classList.add('show');
+                }
+            }
+
+            questionBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    askMagic(btn.dataset.q);
+                });
+            });
+
+            askBtn.addEventListener('click', () => {
+                const q = customInput.value.trim();
+                if (q) {
+                    askMagic(q);
+                    customInput.value = '';
+                }
+            });
+
+            customInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    askBtn.click();
+                }
+            });
+
+            const cardContainer = document.getElementById('cardContainer');
+            const cardBack = document.getElementById('cardBack');
+            const cardFront = document.getElementById('cardFront');
+
+            cardContainer.addEventListener('click', async () => {
+                if (cardFront.style.display !== 'none') return;
+
+                try {
+                    const response = await fetch('/api/card', { method: 'POST' });
+
+                    if (!response.ok) {
+                        throw new Error('Request failed');
+                    }
+
+                    const data = await response.json();
+
+                    document.getElementById('cardEmoji').textContent = data.emoji;
+                    document.getElementById('cardName').textContent = data.name;
+                    document.getElementById('cardMeaning').textContent = data.meaning;
+
+                    cardBack.style.display = 'none';
+                    cardFront.style.display = 'flex';
+                } catch (error) {
+                    console.error('Не удалось открыть карту:', error);
+                }
+            });
+
+            const tarotModal = document.getElementById('tarotModal');
+            tarotModal.addEventListener('hidden.bs.modal', () => {
+                cardBack.style.display = 'flex';
+                cardFront.style.display = 'none';
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
